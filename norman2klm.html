@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Norman vs. GOMS vs. KLM</title>
+
+    <style>
+        /* Minimal styling allowed: color only */
+        .row-norman {
+            background-color: #fff3cd;
+        }
+
+        /* warm amber */
+        .row-goms {
+            background-color: #e7f3ff;
+        }
+
+        /* light blue */
+        .row-klm {
+            background-color: #e9f7ef;
+        }
+
+        /* light green */
+
+        .key-takeaway {
+            background-color: #fff3cd;
+            padding: 0.5em;
+        }
+
+        nav li {
+            display: inline;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <nav aria-label="Primary navigation" id="navbar">
+        <li>
+            <a href="index.html">Home</a> |
+        </li>
+        <li>
+            <a href="cv.html">CV</a> |
+        </li>
+        <li>
+            <a href="contact.html">Contact</a> |
+        </li>
+        <li>
+            <a href="analysis.html">Interaction</a> |
+        </li>
+        <li>
+            <a href="norman2klm.html" aria-current="page">Norman-GOMS-KLM</a>
+        </li>
+    </nav>
+
+    <hr>
+
+    <header>
+        <h1>Norman vs. GOMS vs. KLM (One Task, Three Views)</h1>
+        <p>Single-example comparison using a video-call microphone mute task</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Task Used for All Models</h2>
+            <p><strong>Task:</strong> Mute the microphone during a video call.</p>
+            <p>
+                Assumption for GOMS/KLM: the user is experienced, recognizes the microphone icon,
+                and the system works normally. Norman is used to explain understanding, feedback,
+                and possible breakdowns.
+            </p>
+        </section>
+
+        <section>
+            <h2>Clear Comparison (Same Task, Different Model Focus)</h2>
+
+            <table border="1">
+                <caption>What each model explains vs. predicts (Mute microphone)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Model</th>
+                        <th scope="col">What it Focuses On</th>
+                        <th scope="col">What it Explains (Mute Mic)</th>
+                        <th scope="col">What it Predicts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-norman">
+                        <th scope="row">Norman</th>
+                        <td>Descriptive cognitive interaction (execution + evaluation)</td>
+                        <td>
+                            <ul>
+                                <li>Whether the user understands the mic icon</li>
+                                <li>Feedback (icon changes, slash appears)</li>
+                                <li>Gulfs of execution/evaluation (is mic muted or not?)</li>
+                            </ul>
+                        </td>
+                        <td>❌ Does not predict time/efficiency</td>
+                    </tr>
+
+                    <tr class="row-goms">
+                        <th scope="row">GOMS</th>
+                        <td>Task structure for skilled users (goals, methods)</td>
+                        <td>
+                            <ul>
+                                <li>Steps needed to mute the microphone</li>
+                                <li>Alternative methods (button vs keyboard shortcut)</li>
+                            </ul>
+                        </td>
+                        <td>✔ Relative efficiency</td>
+                    </tr>
+
+                    <tr class="row-klm">
+                        <th scope="row">KLM</th>
+                        <td>Low-level execution (operators) for expert use</td>
+                        <td>
+                            <ul>
+                                <li>Physical action cost (tap or keypress)</li>
+                                <li>Where time is spent during execution</li>
+                            </ul>
+                        </td>
+                        <td>✔ Predicted execution time (approx.)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Norman Applied to the Mute Task (Stage-by-Stage)</h2>
+
+            <table border="1">
+                <caption>Norman’s stages mapped to muting the microphone</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Norman’s Stage</th>
+                        <th scope="col">Mute Microphone Example</th>
+                        <th scope="col">Where Problems Can Happen (Usability Insight)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="row-norman">
+                        <th scope="row">Form Goal</th>
+                        <td>“I want to mute my microphone.”</td>
+                        <td>Goal is clear; no system issue here.</td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Form Intention / Plan</th>
+                        <td>“I will tap the microphone icon.”</td>
+                        <td>If the icon meaning is unclear, planning becomes harder.</td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Specify Action</th>
+                        <td>Identify the microphone icon on the screen.</td>
+                        <td>
+                            Gulf of Execution: icon may be small or hidden, user may hesitate.
+                        </td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Execute Action</th>
+                        <td>Tap the microphone button.</td>
+                        <td>Mistap or delayed touch response.</td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Perceive System State</th>
+                        <td>See mic icon change (slash / red color).</td>
+                        <td>If change is subtle, user may not notice.</td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Interpret</th>
+                        <td>Understand that the microphone is now muted.</td>
+                        <td>User may misinterpret icon state.</td>
+                    </tr>
+
+                    <tr class="row-norman">
+                        <th scope="row">Evaluate Outcome</th>
+                        <td>Confirm that others can no longer hear audio.</td>
+                        <td>
+                            Gulf of Evaluation: unclear feedback leads to uncertainty.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>GOMS for the Same Mute Task</h2>
+
+            <p><strong>Goal:</strong> Mute microphone during the call.</p>
+
+            <table border="1">
+                <caption>GOMS breakdown (Goals, Methods)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">GOMS Element</th>
+                        <th scope="col">Mute Microphone Content</th>
+                    </tr>
+                </thead>
+
+                <tbody class="row-goms">
+                    <tr>
+                        <th scope="row">Goals</th>
+                        <td>
+                            G1: Locate microphone control<br>
+                            G2: Change microphone state to muted
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Methods</th>
+                        <td>
+                            M1: Tap microphone icon on screen<br>
+                            M2: Use keyboard shortcut (if available)
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Selection Rules</th>
+                        <td>
+                            SR1: If touchscreen available, use M1.<br>
+                            SR2: If shortcut is known, use M2.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Operators (high-level)</th>
+                        <td>Tap control, observe icon, continue call.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>KLM Operators (Applied to One Method)</h2>
+
+            <p>
+                Below is a KLM-style operator sequence for the <strong>Tap Microphone Icon</strong> method.
+                (KLM models execution only.)
+            </p>
+
+            <table border="1">
+                <caption>KLM operators used (generic K, P, B, H, M, R)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Operator</th>
+                        <th scope="col">Meaning</th>
+                        <th scope="col">Mute Microphone Example</th>
+                    </tr>
+                </thead>
+
+                <tbody class="row-klm">
+                    <tr>
+                        <th scope="row">H</th>
+                        <td>Homing</td>
+                        <td>Hand positioned to tap screen</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">P</th>
+                        <td>Pointing</td>
+                        <td>Move finger to microphone icon</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">B</th>
+                        <td>Button press</td>
+                        <td>Tap microphone icon</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">M</th>
+                        <td>Mental preparation</td>
+                        <td>Confirm intent to mute</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">R</th>
+                        <td>System response</td>
+                        <td>Icon changes to muted state</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>One Possible KLM Sequence</h3>
+
+            <pre>
+M  (decide to mute microphone)
+P  (move finger to mic icon)
+B  (tap mic icon)
+R  (icon updates to muted)
+    </pre>
+
+            <p>
+                KLM allows prediction of how quickly a user can mute the microphone,
+                but does not explain whether the user understands the icon or feedback.
+            </p>
+        </section>
+
+        <section>
+            <h2>Key Takeaways</h2>
+
+            <blockquote class="key-takeaway">
+                <p><strong>Norman</strong> explains user understanding and feedback (gulfs).</p>
+            </blockquote>
+
+            <blockquote class="key-takeaway">
+                <p><strong>GOMS</strong> structures the task using goals, methods, and rules.</p>
+            </blockquote>
+
+            <blockquote class="key-takeaway">
+                <p><strong>KLM</strong> predicts execution time using low-level operators.</p>
+            </blockquote>
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#navbar">Go to Top</a>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Don Norman – Contact</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        nav li {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+    <nav aria-label="Primary navigation" id="navbar">
+        <li>
+            <a href="index.html">Home</a> |
+        </li>
+        <li>
+            <a href="cv.html">CV</a> |
+        </li>
+        <li>
+            <a href="contact.html" aria-current="page">Contact</a> |
+        </li>
+        <li>
+            <a href="analysis.html">Interaction</a> |
+        </li>
+        <li>
+            <a href="norman2klm.html">Norman-GOMS-KLM</a>
+        </li>
+    </nav>
+
+    <hr>
+
+    <header>
+        <h1>Contact</h1>
+    </header>
+
+    <main>
+        <form action="#">
+            <!-- Groups related form controls and provides context -->
+            <fieldset>
+                <legend>Send a Message</legend>
+
+                <!-- Label explicitly associated with its input -->
+                <label for="subject">Subject</label><br>
+                <input type="text" id="subject" name="subject" required placeholder="Example: Feedback on HCI lecture"><br><br>
+
+                <!-- Textarea with clear label for screen readers -->
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" rows="5" cols="30" placeholder="Example: I really enjoyed the part about Norman's Seven Stages of Action..." required></textarea><br><br>
+
+                <!-- Submit button is keyboard accessible by default -->
+                <button type="submit" style="background-color: blue; color: white;">Send</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <!-- Footer provides supplementary information -->
+    <footer>
+        <p style="text-align: center;"><em>Keyboard accessible form with screen-reader friendly labels.</em></p>
+    </footer>
+
+</body>
+
+</html>

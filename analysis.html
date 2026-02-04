@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interaction Analysis - Norman vs. GOMS</title>
+    <style>
+        /* Highlight rows where Norman ↔ GOMS stages directly match */
+        .norman-goms-match {
+            background-color: #fff3cd;
+            /* subtle amber highlight */
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        nav li {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+    <nav aria-label="Primary navigation" id="navbar">
+        <li>
+            <a href="index.html">Home</a> |
+        </li>
+        <li>
+            <a href="cv.html">CV</a> |
+        </li>
+        <li>
+            <a href="contact.html">Contact</a> |
+        </li>
+        <li>
+            <a href="analysis.html" aria-current="page">Interaction</a> |
+        </li>
+        <li>
+            <a href="norman2klm.html">Norman-GOMS-KLM</a>
+        </li>
+    </nav>
+
+    <hr>
+
+    <header>
+        <h1>Norman vs. GOMS Comparison Table: Automatic Syringe Example</h1>
+    </header>
+
+    <main>
+        <section>
+            <table border="2">
+                <thead>
+                    <tr>
+                        <th scope="col">Norman’s Stage</th>
+                        <th scope="col">Practical Example (Syringe Interface)</th>
+                        <th scope="col">GOMS Interpretation &amp; Rationale</th>
+                        <th scope="col">Alignment Analysis</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="norman-goms-match">
+                        <th scope="row">Goal ↔ GOAL</th>
+                        <td>User wants to administer exactly 5 mg of medication to a patient.</td>
+                        <td>Goal: Administer-5mg-Medication.<br>Top-level objective in GOMS.</td>
+                        <td>✅ Direct correspondence – Norman’s goal aligns with GOMS goal.</td>
+                    </tr>
+
+                    <tr class="norman-goms-match">
+                        <th scope="row">Plan ↔ METHOD &amp; Selection Rules</th>
+                        <td>
+                            User decides how to input dose: numeric keypad or increment/decrement buttons.
+                            User considers safety and speed of input method.
+                        </td>
+                        <td>
+                            Method: Sequence of button presses or key entries.<br>
+                            Selection Rules: Prefer safer button sequence over direct numeric entry to avoid mistakes.
+                        </td>
+                        <td>✅ Conceptual match – Norman’s planning stage corresponds to GOMS method selection.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Specify</th>
+                        <td>
+                            Enter the numeric dose: 5.0 mg. Check display to ensure digits are correct.
+                        </td>
+                        <td>
+                            Not explicitly modeled in basic GOMS.<br>
+                            Low-level operators ([K] keystroke, [P] pointing) may represent these actions.
+                        </td>
+                        <td>⚠️ Divergence – Norman emphasizes specification and verification; GOMS abstracts detailed
+                            input actions.</td>
+                    </tr>
+
+                    <tr class="norman-goms-match">
+                        <th scope="row">Execute ↔ OPERATOR</th>
+                        <td>
+                            Press confirm button; syringe delivers medication.
+                        </td>
+                        <td>
+                            Operator: Press button(s).<br>
+                            KLM can time action sequence ([M] mental prep, [K] key press).
+                        </td>
+                        <td>✅ Direct match – execution stage aligns with GOMS operators.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Perceive / Interpret / Evaluate</th>
+                        <td>
+                            Observe that the dose is delivered correctly; monitor patient response; verify confirmation
+                            message on interface.
+                        </td>
+                        <td>
+                            Not explicitly modeled in standard GOMS.<br>
+                            Assumes perfect execution; cognitive evaluation is not represented.
+                        </td>
+                        <td>⚠️ Divergence – Norman highlights feedback and evaluation; GOMS abstracts away perception
+                            and evaluation.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h1>Norman Stages Analysis on Hand Design UI</h1>
+            <div>
+                <img src="ui-analysis-1.jpeg" alt="linkedin-ui-analysis-img1" width="400">
+                <img src="ui-analysis-2.jpeg" alt="linkedin-ui-analysis-img2" width="400" height="533">
+                <img src="ui-analysis-3.jpeg" alt="linkedin-ui-analysis-img3" width="400">
+            </div>
+        </section>
+
+        <section>
+            <h3>References</h3>
+            <ul>
+                <li>Week 3 Class Discussion - UI Analysis</li>
+                <li>Week 2, HCI ppt, page # 19 - Automatic Syringe Example</li>
+            </ul>
+        </section>
+    </main>
+
+    <hr>
+    <footer>
+        <p>&copy; 2026 HCI–CG Course</p>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+</body>
+
+</html>

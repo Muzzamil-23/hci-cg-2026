@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab Solution – HTML Fixes</title>
+
+    <style>
+        .row-table {
+            background-color: #c7eace;
+        }
+
+        .row-goms {
+            background-color: #e7f3ff;
+        }
+
+        .row-klm {
+            background-color: #e9f7ef;
+        }
+
+        .table-head {
+            background-color: #80dff6;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Common HTML Mistakes &amp; Correct Fixes</h1>
+    </header>
+
+    <main>
+        <section>
+            <table border="1">
+                <caption><b>Frequent HTML Errors and Better Alternatives</b></caption>
+
+                <thead class="table-head">
+                    <tr>
+                        <th scope="col">Issue / UI Problem</th>
+                        <th scope="col">Incorrect Code</th>
+                        <th scope="col">Correct Approach</th>
+                        <th scope="col">Fixed Code</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr class="row-table">
+                        <td>Image element without <code>alt</code> text</td>
+                        <td>
+                            <pre>&lt;img src="banner.png"&gt;</pre>
+                        </td>
+                        <td>Provide meaningful alternative text for accessibility</td>
+                        <td>
+                            <pre>&lt;img src="banner.png" alt="Website banner"&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Using a generic <code>&lt;div&gt;</code> instead of a semantic element</td>
+                        <td>
+                            <pre>&lt;div&gt;Site footer content&lt;/div&gt;</pre>
+                        </td>
+                        <td>Use semantic tags so structure is clear</td>
+                        <td>
+                            <pre>&lt;footer&gt;Site footer content&lt;/footer&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Links placed directly inside <code>&lt;ul&gt;</code> (missing <code>&lt;li&gt;</code>)</td>
+                        <td>
+                            <pre>&lt;ul&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+  &lt;a href="about.html"&gt;About&lt;/a&gt;
+&lt;/ul&gt;</pre>
+                        </td>
+                        <td>Wrap each link in an <code>&lt;li&gt;</code> item</td>
+                        <td>
+                            <pre>&lt;ul&gt;
+  &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Navigation menu not inside a <code>&lt;nav&gt;</code> landmark</td>
+                        <td>
+                            <pre>&lt;div&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/div&gt;</pre>
+                        </td>
+                        <td>Use <code>&lt;nav&gt;</code> for navigation to improve semantics</td>
+                        <td>
+                            <pre>&lt;nav aria-label="Primary navigation"&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/nav&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Skipping heading levels (damages document outline)</td>
+                        <td>
+                            <pre>&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h4&gt;Section Title&lt;/h4&gt;</pre>
+                        </td>
+                        <td>Headings should follow a logical order</td>
+                        <td>
+                            <pre>&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Multiple <code>&lt;h1&gt;</code> used only to make text large</td>
+                        <td>
+                            <pre>&lt;h1&gt;Page Heading&lt;/h1&gt;
+&lt;h1&gt;Another Heading&lt;/h1&gt;</pre>
+                        </td>
+                        <td>Use one main heading, then use <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> for
+                            sub-sections</td>
+                        <td>
+                            <pre>&lt;h1&gt;Page Heading&lt;/h1&gt;
+&lt;h2&gt;Section Heading&lt;/h2&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Table created without a <code>&lt;caption&gt;</code></td>
+                        <td>
+                            <pre>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+                        </td>
+                        <td>Add a caption so users know what the table represents</td>
+                        <td>
+                            <pre>&lt;table&gt;
+  &lt;caption&gt;Student Marks&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Missing table header cells</td>
+                        <td>
+                            <pre>&lt;tr&gt;&lt;td&gt;Name&lt;/td&gt;&lt;td&gt;Age&lt;/td&gt;&lt;/tr&gt;</pre>
+                        </td>
+                        <td>Use <code>&lt;th&gt;</code> for header cells</td>
+                        <td>
+                            <pre>&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td><code>&lt;th&gt;</code> without <code>scope</code> (less accessible table)</td>
+                        <td>
+                            <pre>&lt;th&gt;Model&lt;/th&gt;</pre>
+                        </td>
+                        <td>Use <code>scope</code> so screen readers understand headers</td>
+                        <td>
+                            <pre>&lt;th scope="col"&gt;Model&lt;/th&gt;</pre>
+                        </td>
+                    </tr>
+
+                    <tr class="row-table">
+                        <td>Form field missing a label</td>
+                        <td>
+                            <pre>&lt;input type="email"&gt;</pre>
+                        </td>
+                        <td>Provide an associated label for clarity and accessibility</td>
+                        <td>
+                            <pre>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email"&gt;</pre>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </section>
+        <section>
+            <h2 class="table-head">True And False</h2>
+            <ol>
+                <li>Every link inside &lt;ul&gt; must be placed inside an &lt;li&gt;. <b>True</b></li>
+                <li>A page may have multiple &lt;h1&gt; headings to make text larger. <b>False</b></li>
+                <li>aria-current="page" should be used on the active navigation item.<b>True</b></li>
+                <li>A form is accessible even if it has no &lt;label&gt; elements. <b>False</b></li>
+                <li>KLM predicts execution time for expert, error-free performance. <b>True</b></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 class="table-head">Short Answer</h2>
+            <article>
+                <p><b>1. Difference between a semantic element and a generic element</b></p>
+                <p>
+                    A semantic element (like &lt;nav&gt;, &lt;header&gt;) clearly describes its meaning and purpose to
+                    the
+                    browser and screen readers.A generic element (like &lt;div&gt;) has no meaning and is mainly used
+                    for layout or styling.
+                </p>
+
+                <p><b>2. Why does KLM not model high-level planning and interpretation?</b></p>
+                <p>
+                    KLM does not model high-level planning and interpretation because it is designed to predict
+                    execution time only. It assumes that the user is an expert, already knows what to do and how to do
+                    it, and performs tasks without errors. Therefore, KLM focuses only on low-level physical and mental
+                    actions (like keystrokes, pointing, and brief mental preparation) and ignores higher-level cognitive
+                    processes such as decision-making, understanding, and interpretation.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="#top">Back to Top</a></p>
+    </footer>
+
+</body>
+
+</html>
